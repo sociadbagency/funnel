@@ -3,173 +3,831 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Premium Coaching Funnel</title>
+  <title>SociAd Agency — Premium Client Acquisition for Coaches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97D;
+      --gold-pale: #f5e9cc;
+      --ink: #0A0A0A;
+      --ink-2: #111111;
+      --ink-3: #1A1A1A;
+      --mist: #F7F3EC;
+      --text-dim: rgba(255,255,255,0.55);
+      --text-mid: rgba(255,255,255,0.78);
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0d0d0d;
-      color: #ffffff;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: #fff;
+      overflow-x: hidden;
     }
-    .hero {
-      padding: 80px 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      background: rgba(10,10,10,0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
     }
-    .hero h1 {
-      font-size: 48px;
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
       font-weight: 700;
-      margin: 0;
-      color: #e8c17d;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
     }
-    .hero p {
-      font-size: 20px;
-      margin-top: 15px;
-      opacity: 0.85;
+    .logo span { color: #fff; font-weight: 400; }
+
+    nav ul {
+      display: flex;
+      gap: 36px;
+      list-style: none;
     }
-    .cta-btn {
-      margin-top: 30px;
-      padding: 16px 32px;
-      background: #e8c17d;
-      color: #111;
-      font-size: 20px;
-      font-weight: 600;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .section {
-      padding: 60px 20px;
-      max-width: 900px;
-      margin: auto;
-    }
-    .section h2 {
-      color: #e8c17d;
-      font-size: 32px;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    .card {
-      background: #141414;
-      padding: 25px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      border: 1px solid #2a2a2a;
-    }
-    .footer {
-      text-align: center;
-      padding: 30px;
+    nav ul a {
+      text-decoration: none;
+      color: var(--text-mid);
       font-size: 14px;
-      opacity: 0.6;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
     }
-    .cta-btn {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    nav ul a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      padding: 10px 22px;
+      background: var(--gold);
+      color: var(--ink) !important;
+      border-radius: 4px;
+      font-weight: 500 !important;
+      letter-spacing: 0.03em !important;
+      transition: background 0.2s, transform 0.2s !important;
     }
-    .cta-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(232,193,125,0.35);
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); color: var(--ink) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 24px 100px;
+      position: relative;
+      overflow: hidden;
     }
-    .card {
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    }
+
+    .hero-rule {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 28px;
       opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUp 0.8s forwards;
+      animation: fadeUp 0.7s 0.2s forwards;
     }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: #fff;
+      max-width: 900px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.45s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      margin-top: 24px;
+      font-size: 18px;
+      color: var(--text-mid);
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-actions {
+      margin-top: 44px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.75s forwards;
+    }
+
+    .btn-primary {
+      padding: 16px 36px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(201,168,76,0.3);
+    }
+
+    .btn-ghost {
+      padding: 16px 36px;
+      background: transparent;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.22s, color 0.22s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .hero-stats {
+      margin-top: 72px;
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+      margin: 0 48px;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 100px 24px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4.5vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold-light); }
+
+    .section-body {
+      font-size: 16px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      max-width: 560px;
+      font-weight: 300;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+      margin-top: 64px;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--ink-2);
+      padding: 44px 36px;
+      border-right: 1px solid rgba(201,168,76,0.1);
+      transition: background 0.3s;
+    }
+    .service-card:last-child { border-right: none; }
+    .service-card:hover { background: var(--ink-3); }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      background: rgba(201,168,76,0.04);
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .service-card .service-detail {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px;
+      color: rgba(201,168,76,0.6);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-bg {
+      background: var(--ink-2);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .step { position: relative; }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 700;
+      color: rgba(201,168,76,0.08);
+      line-height: 1;
+      margin-bottom: -10px;
+    }
+
+    .step h3 {
+      font-size: 17px;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .step-line {
+      position: absolute;
+      top: 36px;
+      right: -24px;
+      width: 48px;
+      height: 1px;
+      background: rgba(201,168,76,0.25);
+    }
+
+    /* ── WHY US / TRUST ── */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 64px;
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    @media(max-width:640px){ .trust-grid { grid-template-columns: 1fr; } }
+
+    .trust-card {
+      background: var(--ink-2);
+      padding: 44px 40px;
+      border-right: 1px solid rgba(201,168,76,0.08);
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      transition: background 0.3s;
+    }
+    .trust-card:hover { background: var(--ink-3); }
+
+    .trust-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .trust-card h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .trust-card p {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .guarantee-band {
+      margin-top: 48px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      background: rgba(201,168,76,0.03);
+    }
+
+    @media(max-width:640px){
+      .guarantee-band { flex-direction: column; gap: 20px; padding: 30px 24px; }
+    }
+
+    .guarantee-icon {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .guarantee-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .guarantee-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .guarantee-text h3 em { color: var(--gold-light); font-style: italic; }
+
+    .guarantee-text p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* ── BOOKING ── */
+    .booking-section {
+      background: var(--ink-2);
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .booking-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 100px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    @media(max-width:768px){
+      .booking-inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .booking-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .booking-left h2 em { color: var(--gold-light); font-style: italic; }
+
+    .booking-left p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 32px;
+    }
+
+    .booking-perks { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .booking-perks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+    .perk-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 9px;
+      color: var(--gold);
+    }
+
+    .calendly-wrap {
+      background: var(--ink);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .logo { font-size: 18px; }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    /* ── ANIMATIONS ── */
     @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  .card:hover {
-      transform: translateY(-5px);
-      transition: transform 0.3s ease;
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
-</style>
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE NAV ── */
+    @media(max-width:720px){
+      nav { padding: 18px 24px; }
+      nav ul { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <div class="hero">
-    <h1>Get 15–30 Qualified Clients Monthly</h1>
-    <p>Fully done-for-you ads, funnel, and automation. You only handle the coaching.</p>
-    <button class="cta-btn" onclick="document.getElementById('form').scrollIntoView({ behavior: 'smooth' });">Book Your Free Strategy Session</button>
-  </div>
 
-  <div class="section" id="booking">
-    <h2>What You Get</h2>
+  <!-- NAV -->
+  <nav>
+    <div class="logo">SociAd<span> Agency</span></div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#booking" class="nav-cta">Book a Call</a></li>
+    </ul>
+  </nav>
 
-    <div class="card">
-      <h3>🔥 High-Converting Landing Page</h3>
-      <p>Premium design built to turn cold visitors into booked calls.</p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-rule"></div>
+    <p class="hero-eyebrow">Premium Client Acquisition for Coaches</p>
+    <h1>15–30 <em>Qualified Clients</em><br>Every Single Month</h1>
+    <p class="hero-sub">Fully done-for-you ads, funnel &amp; automation system. We handle the growth — you handle the coaching.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book Your Free Strategy Call</a>
+      <a href="#services" class="btn-ghost">See How It Works</a>
     </div>
-
-    <div class="card">
-      <h3>🎯 Targeted Ads to Ready-to-Buy Clients</h3>
-      <p>We only target people already showing intent — no wasted spend.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Clients Placed Monthly</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.2×</div>
+        <div class="stat-label">Average ROAS</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Show-Up Rate</div>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h3>⚙️ Automated Follow-Up</h3>
-      <p>Instant email + SMS follow-up sequences that increase call show-up rates.</p>
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section">
+      <p class="section-eyebrow reveal">What We Build For You</p>
+      <h2 class="section-title reveal">Everything needed to<br><em>fill your calendar</em></h2>
+      <p class="section-body reveal">A complete, battle-tested client acquisition engine — from first ad impression to booked call — deployed and optimised by our team.</p>
+
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="11"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          </div>
+          <span class="service-tag">Paid Ads</span>
+          <h3>Precision Ad Campaigns</h3>
+          <p>We target only people actively showing intent to hire a coach — zero budget wasted on cold, unqualified audiences.</p>
+          <div class="service-detail">Meta · Google · YouTube</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <span class="service-tag">Funnel</span>
+          <h3>High-Converting Landing Pages</h3>
+          <p>Premium pages engineered to turn cold traffic into booked strategy calls — every element tested and optimised.</p>
+          <div class="service-detail">Built &amp; deployed in under 14 days</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <span class="service-tag">Automation</span>
+          <h3>Automated Follow-Up System</h3>
+          <p>Instant email + SMS sequences activate the moment someone opts in — increasing show-up rates dramatically.</p>
+          <div class="service-detail">Avg. show-up rate: 90%+</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <span class="service-tag">Optimisation</span>
+          <h3>Daily Performance Management</h3>
+          <p>Your entire system is monitored, split-tested, and refined every day — results compound over time, not plateau.</p>
+          <div class="service-detail">Daily reports · Weekly strategy calls</div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h3>📈 Daily Optimization</h3>
-      <p>Your system is monitored and improved every single day for maximum ROI.</p>
+  <div class="divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section id="process" class="how-bg">
+    <div class="section">
+      <p class="section-eyebrow reveal">The Process</p>
+      <h2 class="section-title reveal">From onboarding to<br><em>fully booked</em> in weeks</h2>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Strategy Call</h3>
+          <p>We learn your offer, audience, and goals. You get a custom growth roadmap on the call.</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <h3>System Build</h3>
+          <p>We build your ads, funnel, and automations in under two weeks — no input needed from you.</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <h3>Launch & Scale</h3>
+          <p>We go live, monitor performance daily, and scale what works until your calendar is full.</p>
+          <div class="step-line"></div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">04</div>
+          <h3>You Coach</h3>
+          <p>Qualified prospects land in your Calendly. You focus entirely on delivering transformation.</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section" id="form">
-    <h2>Book a Free Strategy Session</h2>
-    <div class="card">
-      <p>Name:</p>
-      <input style="width:100%;padding:12px;border-radius:6px;border:none;background:#1e1e1e;color:#fff" />
-      <p style="margin-top:15px;">Email:</p>
-      <input style="width:100%;padding:12px;border-radius:6px;border:none;background:#1e1e1e;color:#fff" />
-      <p style="margin-top:15px;">Your Goal:</p>
-      <textarea style="width:100%;height:100px;padding:12px;border-radius:6px;border:none;background:#1e1e1e;color:#fff"></textarea>
-      <button class="cta-btn" style="margin-top:20px;width:100%">Submit</button>
+  <div class="divider"></div>
+
+  <!-- WHY US -->
+  <section id="results">
+    <div class="section">
+      <p class="section-eyebrow reveal">Why SociAd</p>
+      <h2 class="section-title reveal">Built different.<br><em>Priced for performance.</em></h2>
+      <p class="section-body reveal">We're not a general marketing agency that dabbles in coaching. This system was built specifically for coaches — and everything we do is designed around one outcome: qualified calls on your calendar.</p>
+
+      <div class="trust-grid reveal">
+        <div class="trust-card">
+          <div class="trust-number">100%</div>
+          <h3>Coach-Exclusive Focus</h3>
+          <p>We work exclusively with coaches and consultants. Our entire system — ads, copy, funnel, automations — is purpose-built for your business model, not adapted from something generic.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-number">14d</div>
+          <h3>Live in Two Weeks</h3>
+          <p>From onboarding to live campaigns in 14 days. No waiting months for setup. We move fast and you start seeing qualified leads hit your calendar quickly.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-number">DFY</div>
+          <h3>Fully Done-For-You</h3>
+          <p>Ads, landing pages, email sequences, SMS follow-up, tracking — all built and managed by our team. Your only job is showing up to the calls we book for you.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-number">24/7</div>
+          <h3>Always-On Optimisation</h3>
+          <p>Your system doesn't sleep. We monitor performance daily, kill underperforming ads fast, and scale winners — so your cost-per-call only goes down over time.</p>
+        </div>
+      </div>
+
+      <div class="guarantee-band reveal">
+        <div class="guarantee-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div class="guarantee-text">
+          <h3>Our <em>Results-First</em> Promise</h3>
+          <p>We only succeed when you do. Before we take any engagement, we'll tell you honestly whether we think we can deliver for your niche and offer. If it's not a fit, we'll say so on the strategy call — no hard sell, ever.</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="footer">
-    © 2025 Premium Coaching Systems. All Rights Reserved.
-  </div>
-  <!-- Calendly Integration -->
-  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-  <div style="margin:40px auto; max-width:900px;">
-    <div class="card">
-      <h3 style="color:#e8c17d; margin-top:0;">Schedule Your Call</h3>
-      <div class="calendly-inline-widget" data-url="https://calendly.com/sociadbagency/strategy-call-discovery-call" style="min-width:320px;height:700px;"></div>
+  <div class="divider"></div>
+
+  <!-- BOOKING -->
+  <section id="booking" class="booking-section">
+    <div class="booking-inner">
+      <div class="booking-left reveal">
+        <p class="section-eyebrow">Free Strategy Session</p>
+        <h2>Let's map out your <em>growth plan</em></h2>
+        <p>Book a complimentary 30-minute strategy call. We'll audit your current setup, identify gaps, and outline exactly what a full client pipeline looks like for your coaching business.</p>
+        <ul class="booking-perks">
+          <li>
+            <div class="perk-dot">✓</div>
+            Full audit of your current client acquisition setup
+          </li>
+          <li>
+            <div class="perk-dot">✓</div>
+            Custom growth roadmap tailored to your offer
+          </li>
+          <li>
+            <div class="perk-dot">✓</div>
+            Honest assessment — no hard sell, no pressure
+          </li>
+          <li>
+            <div class="perk-dot">✓</div>
+            Actionable takeaways whether you work with us or not
+          </li>
+          <li>
+            <div class="perk-dot">✓</div>
+            30 minutes. Completely free. No obligation.
+          </li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="calendly-wrap">
+          <div class="calendly-inline-widget"
+            data-url="https://calendly.com/sociadbagency/strategy-call-discovery-call"
+            style="min-width:280px;height:700px;">
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-</body>
-</html>
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">SociAd<span> Agency</span></div>
+    <p class="footer-text">© 2025 SociAd Agency. All Rights Reserved.</p>
+    <p class="footer-text" style="color:rgba(201,168,76,0.6); font-size:12px;">Premium Client Acquisition for Coaches</p>
+  </footer>
 
-<!-- THANK YOU PAGE (SAVE AS thankyou.html IN YOUR REPO) -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Thank You!</title>
-<style>
-  body {
-    margin: 0;
-    background: #0d0d0d;
-    color: #fff;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 100px 20px;
-  }
-  h1 { font-size: 48px; color: #e8c17d; }
-  p { font-size: 20px; opacity: 0.8; margin-top: 15px; }
-  a { display:inline-block; margin-top:40px; padding:14px 28px; background:#e8c17d; color:#111; border-radius:8px; text-decoration:none; font-weight:600; }
-</style>
-</head>
-<body>
-  <h1>You're Booked! 🎉</h1>
-  <p>Thanks for scheduling your session. Check your email for the confirmation and next steps.</p>
-  <a href="./index.html">Back to Home</a>
+  <!-- Calendly JS -->
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+  <!-- Scroll Reveal -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
